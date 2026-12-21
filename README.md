@@ -71,6 +71,22 @@ so data from any other source works too. OpenF1 car data arrives at about 4 Hz a
 100 Hz. It has no brake temperatures, so those are modelled from brake pressure and speed and are
 labelled "modelled" in the UI.
 
+![Dashboard replaying real OpenF1 data](docs/img/dashboard-openf1.png)
+
+*Laps 2 to 7 of the 2024 Australian Grand Prix race for one driver, replayed at 10x from OpenF1 data. S1 to S3 are thirds of lap distance, not official timing sectors, and brake temperatures are modelled.*
+
+The replayed lap times were checked against OpenF1's official lap durations for the same laps:
+
+| Lap | Official | f1tel | Difference |
+|---|---|---|---|
+| 3 | 1:22.776 | 1:22.960 | +0.184 |
+| 4 | 1:22.519 | 1:22.400 | -0.119 |
+| 5 | 1:22.632 | 1:22.600 | -0.032 |
+| 6 | 1:22.673 | 1:22.760 | +0.087 |
+| 7 | 1:22.684 | 1:22.680 | -0.004 |
+
+All five agree within 0.2 s. The remaining error is quantisation: OpenF1 car data arrives at about 4 Hz, so each lap boundary can only be placed to the nearest sample (about 0.27 s). The pace trend is not reliable over a window this short.
+
 ## How it fits together
 
 ```mermaid
