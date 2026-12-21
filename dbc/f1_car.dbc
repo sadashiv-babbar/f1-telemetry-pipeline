@@ -1,0 +1,32 @@
+VERSION "f1tel-1.0"
+
+NS_ :
+
+BS_:
+
+BU_: ECU Logger
+
+BO_ 256 DriverInput: 8 ECU
+ SG_ Speed : 0|16@1+ (0.01,0) [0|400] "km/h" Logger
+ SG_ RPM : 16|16@1+ (1,0) [0|15000] "rpm" Logger
+ SG_ Gear : 32|4@1+ (1,0) [0|8] "" Logger
+ SG_ DRS : 36|4@1+ (1,0) [0|15] "" Logger
+ SG_ Throttle : 40|7@1+ (1,0) [0|100] "%" Logger
+ SG_ Brake : 48|7@1+ (1,0) [0|100] "%" Logger
+ SG_ Counter : 56|8@1+ (1,0) [0|255] "" Logger
+
+BO_ 512 BrakeTemps: 8 ECU
+ SG_ BrakeTempFL : 0|12@1+ (0.5,0) [0|1500] "degC" Logger
+ SG_ BrakeTempFR : 12|12@1+ (0.5,0) [0|1500] "degC" Logger
+ SG_ BrakeTempRL : 24|12@1+ (0.5,0) [0|1500] "degC" Logger
+ SG_ BrakeTempRR : 36|12@1+ (0.5,0) [0|1500] "degC" Logger
+ SG_ Counter : 56|8@1+ (1,0) [0|255] "" Logger
+
+BO_ 768 LapState: 8 ECU
+ SG_ LapNumber : 0|16@1+ (1,0) [0|1000] "" Logger
+ SG_ LastLapTimeMs : 16|24@1+ (1,0) [0|16777215] "ms" Logger
+ SG_ Counter : 56|8@1+ (1,0) [0|255] "" Logger
+
+BA_ "GenMsgCycleTime" BO_ 256 10;
+BA_ "GenMsgCycleTime" BO_ 512 20;
+BA_ "GenMsgCycleTime" BO_ 768 100;
