@@ -140,10 +140,7 @@ cmake -S . -B build-tsan -DF1TEL_SANITIZE=thread -DF1TEL_BUILD_BENCH=OFF && cmak
 scripts/run_bench.sh      # decode cost, queue throughput, latency per wait strategy, CDF plot
 ```
 
-Latency depends heavily on core count and scheduler, so numbers are deliberately not baked into this
-README. See [docs/BENCHMARKS.md](docs/BENCHMARKS.md) for what is measured, how, and where to record
-results from your machine. The design target is p99 source-to-processed latency under 100 us with the
-spin strategy and under 1 ms with yield or sleep.
+Latency depends heavily on core count and scheduler, so treat any one set of numbers as a property of one machine. On an Apple M1 MacBook the spin strategy measured a source-to-processed p99 of 3.5 µs at 1 kHz and 0.5 µs at 10 kHz, against a design target of 100 µs. Sleep met its 1 ms target and yield did not at 10 kHz (p99 3.9 ms). [docs/BENCHMARKS.md](docs/BENCHMARKS.md) has the full table, the method and the caveats.
 
 ## Limitations
 
