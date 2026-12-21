@@ -1,5 +1,7 @@
 # f1tel: a real-time telemetry pipeline in C++
 
+[![CI](https://github.com/sadashiv-babbar/f1-telemetry-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/sadashiv-babbar/f1-telemetry-pipeline/actions)
+
 ![Pit-wall dashboard fed by the pipeline](docs/img/dashboard.png)
 
 `f1tel` replays a Formula 1-style data stream as **CAN bus frames**, decodes it from a **DBC signal
